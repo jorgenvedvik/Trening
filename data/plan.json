@@ -579,7 +579,7 @@
     }
   },
   "split": {
-    "_note": "Push → legs → pull på repeat, hver dag, uten fast ukedag. anchorDate er en push-dag. Legs er moderat når den lander fredag/lørdag (før/på langturen) eller i deload-uker, ellers veksler den tung/moderat. restDays: hviledager lagt inn via chat (slås sammen med knappens lagring).",
+    "_note": "Push → legs → pull på repeat, hver dag, uten fast ukedag. anchorDate er en push-dag. Legs er moderat når den lander fredag/lørdag (før/på langturen) eller i deload-uker, ellers veksler den tung/moderat. restDays: hviledager lagt inn via chat (slås sammen med knappens lagring). resets: [{date, type}] låser en dato til en økt og fortsetter rotasjonen derfra (brukes når jeg har ligget en dag bak).",
     "anchorDate": "2026-11-09",
     "sequence": [
       "push",
@@ -592,6 +592,12 @@
       "2026-11-13",
       "2026-11-14",
       "2026-11-15"
+    ],
+    "resets": [
+      {
+        "date": "2026-11-22",
+        "type": "push"
+      }
     ]
   },
   "auth": {
