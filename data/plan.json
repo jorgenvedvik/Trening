@@ -484,7 +484,23 @@
           "dose": "4×4–6 @ ~80–85 %",
           "cue": "Kontrollert ned, lett berøring på brystet, eksplosivt opp. 2–3 min pause.",
           "tag": "Touch-and-go",
-          "level": 3
+          "level": 3,
+          "about": {
+            "what": "Vanlig benkpress uten pause. Stanga berører brystet lett og snur med en gang. Dette er den tyngste varianten.",
+            "why": "Hovedøkta for maksstyrke. Når stanga snur med en gang, hjelper elastisk energi fra nedfiret deg opp, så du kan bruke mest vekt. Det er her toppen bygges.",
+            "how": [
+              "Skulderbladene samlet og ned, lett bue, føttene godt i gulvet",
+              "Pust inn og spenn før hver rep",
+              "Senk kontrollert på 1–2 sek mot nedre del av brystet",
+              "Berør uten å sprette, og press eksplosivt opp og litt bakover"
+            ],
+            "avoid": [
+              "Sprett på brystet",
+              "At rumpa løfter seg fra benken",
+              "Albuene rett ut til siden i bunnen"
+            ],
+            "progress": "Går alle sett med 6 reps og 1–2 i reserve: +2,5 kg neste gang."
+          }
         },
         {
           "key": "larsen",
@@ -494,7 +510,22 @@
           "dose": "3×6–8 @ ~65–70 %",
           "cue": "Beina strake/løftet – ingen beindrive. Tettere fokus på stabil skulderposisjon.",
           "tag": "Larsen",
-          "level": 1
+          "level": 1,
+          "about": {
+            "what": "Benk med beina strake ut eller løftet, så du ikke får hjelp av beina.",
+            "why": "Den lette dagen i rotasjonen. Overkroppen må stabilisere alene, så sideforskjeller og svak skulderkontroll blir tydelige. Samtidig får du hentet deg inn mellom de tunge dagene.",
+            "how": [
+              "Samme skulderposisjon som på vanlig benk",
+              "Beina strake og avslappede, magen aktiv",
+              "Rolig ned, kontrollert berøring, jevnt opp",
+              "Hold stanga vannrett, for den vil gjerne vippe"
+            ],
+            "avoid": [
+              "For tung vekt, for poenget er stabiliteten",
+              "At skulderbladene glipper når buen forsvinner"
+            ],
+            "progress": "Føles 3×8 kontrollert med 2–3 i reserve: +2,5 kg."
+          }
         },
         {
           "key": "pause",
@@ -504,7 +535,22 @@
           "dose": "4×3–5 @ ~78–82 %, 1–2 sek pause",
           "cue": "Helt dødt stopp på brystet, hold spenningen. Konkurranse-stil.",
           "tag": "Pauserep",
-          "level": 3
+          "level": 3,
+          "about": {
+            "what": "Benk med helt stopp på brystet i 1–2 sek før du presser, slik som i styrkeløftkonkurranser.",
+            "why": "Pausen tar bort hjelpen fra nedfiret, så du må skape kraft fra stillstand i bunnen. Det er der de fleste bommer. Du blir sterkere og mer stabil ut av bunnen.",
+            "how": [
+              "Senk som vanlig og la stanga synke inn i brystet uten å slappe av",
+              "Tell «én, to» med full spenning i rygg og bein",
+              "Press eksplosivt fra helt stillstand"
+            ],
+            "avoid": [
+              "En myk pause der du synker sammen",
+              "Å miste buen eller løfte hodet i pausen",
+              "Så tung vekt at pausen blir kortere enn planlagt"
+            ],
+            "progress": "Går alle sett med 5 reps og 1–2 i reserve: +2,5 kg."
+          }
         },
         {
           "key": "floor",
@@ -514,7 +560,21 @@
           "dose": "4×5–6 @ ~75–80 % av benk",
           "cue": "Albuene i gulvet, kort pause, press opp. Lockout-styrke.",
           "tag": "Floor press",
-          "level": 2
+          "level": 2,
+          "about": {
+            "what": "Benk liggende på gulvet. Overarmene stopper mot gulvet, så bevegelsen blir kortere.",
+            "why": "Bygger styrke i den øverste delen av løftet, mest triceps. Den korte bevegelsen er også snillere mot skulderen.",
+            "how": [
+              "I rack med safetyer eller med manualer, knærne bøyd eller beina strake",
+              "Senk til overarmene hviler i gulvet, albuene ca. 45° ut",
+              "Kort pause uten å slappe av, så press opp"
+            ],
+            "avoid": [
+              "Å slå albuene i gulvet",
+              "Å skyve med hofta for å få fart på stanga"
+            ],
+            "progress": "Går 4×6 med 1–2 i reserve: +2,5 kg."
+          }
         }
       ],
       "title": "Benk",
@@ -536,7 +596,21 @@
           "intensity": "tung",
           "level": 3,
           "dose": "Singel med 1 i reserve, så 4×3 med 2 i reserve",
-          "cue": "Bygg opp i hopp på 5–10 kg. Backoff ca. 10 % lettere enn singelen."
+          "cue": "Bygg opp i hopp på 5–10 kg. Backoff ca. 10 % lettere enn singelen.",
+          "about": {
+            "what": "Dagens tyngste rep, fulgt av lettere sett med samme gode teknikk.",
+            "why": "Når du ofte løfter nær maks, lærer nervesystemet å bruke all styrken du har. Det er det viktigste for 1RM. Settene etterpå gir mer volum med god teknikk.",
+            "how": [
+              "Bygg opp i hopp på 5–10 kg: kroppsvekt, +20, +35, +45 og videre",
+              "Singelen skal gå rent, med én rep igjen i tanken",
+              "Etterpå: ca. 90 % av singelvekten, 2 i reserve, 3 min pause"
+            ],
+            "avoid": [
+              "Å teste maks her, for det har du egne testdager til",
+              "Kipping eller halv rep for å redde singelen"
+            ],
+            "progress": "Gikk singelen lett: +2,5 kg neste gang."
+          }
         },
         {
           "key": "volume",
@@ -545,7 +619,21 @@
           "intensity": "moderat",
           "level": 2,
           "dose": "4×6, 2 i reserve",
-          "cue": "Samme belte på alle sett. Klarer du 6 på alle: +1,25–2,5 kg neste gang."
+          "cue": "Samme belte på alle sett. Klarer du 6 på alle: +1,25–2,5 kg neste gang.",
+          "about": {
+            "what": "Moderat tunge sett med flere reps. Samme vekt på alle settene.",
+            "why": "Bygger muskler i lats og øvre rygg og gjør at du tåler mer trening. Det er grunnlaget for de tunge løftene.",
+            "how": [
+              "Full bevegelse: helt strake armer i bunn, haka over stanga",
+              "Kontrollert ned på ca. 2 sek",
+              "2–3 min pause"
+            ],
+            "avoid": [
+              "Å ta flere reps ved å korte ned bunnen",
+              "Å gå til failure, for 2 i reserve betyr at du har 2 igjen"
+            ],
+            "progress": "6 reps på alle sett: +1,25–2,5 kg."
+          }
         },
         {
           "key": "triple",
@@ -554,7 +642,21 @@
           "intensity": "tung",
           "level": 3,
           "dose": "5×3, 1 i reserve",
-          "cue": "3–4 min pause. Klarer du alle 5 settene: +1,25–2,5 kg neste gang."
+          "cue": "3–4 min pause. Klarer du alle 5 settene: +1,25–2,5 kg neste gang.",
+          "about": {
+            "what": "Tunge sett med få reps, nær maks, men med én rep igjen i tanken.",
+            "why": "Hovedøkta for maksstyrke. Vekta er nær nok maks til å ligne en 1RM, men du får mange gode reps.",
+            "how": [
+              "3–4 min pause",
+              "Hver rep etter konkurransekrav",
+              "Start med å trekke skulderbladene ned før du bøyer armene"
+            ],
+            "avoid": [
+              "Korte pauser, for da faller kvaliteten",
+              "Kipping på siste rep"
+            ],
+            "progress": "Alle 5 sett med 3 reps og 1 i reserve: +1,25–2,5 kg."
+          }
         },
         {
           "key": "pausevol",
@@ -563,7 +665,20 @@
           "intensity": "moderat",
           "level": 2,
           "dose": "3×5 med 2 sek dødt heng, 2 i reserve",
-          "cue": "Full stopp i bunn uten å slippe spenningen i skuldrene. Bygger styrke der pullups oftest stopper."
+          "cue": "Full stopp i bunn uten å slippe spenningen i skuldrene. Bygger styrke der pullups oftest stopper.",
+          "about": {
+            "what": "Pull-ups med full stillstand i bunnen før hver rep.",
+            "why": "Pull-ups stopper oftest i bunnen. Pausen tar bort farten, så du blir sterkere fra stillstand, akkurat som starten på et konkurranseløft.",
+            "how": [
+              "Hold 2 sek i bunn med strake armer, men ikke helt slappe skuldre",
+              "Start hver rep med å trekke skulderbladene ned, så trekk deg opp",
+              "Lettere vekt enn på volumdagen"
+            ],
+            "avoid": [
+              "Å henge helt slapt i skulderen. Klikker høyre skulder eller gjør vondt i bunn, hold heller skulderbladene litt aktive, eller kort pausen ned til 1 sek"
+            ],
+            "progress": "Går alle reps med 2 i reserve: +1,25–2,5 kg."
+          }
         }
       ],
       "testEvery": 4,
@@ -574,7 +689,21 @@
         "intensity": "tung",
         "level": 3,
         "dose": "Jobb opp til ekte maks – singler med 3–5 min pause",
-        "cue": "Fasiten. Dødt heng, haka over stanga. Logg maksen – den styrer de neste ukene."
+        "cue": "Fasiten. Dødt heng, haka over stanga. Logg maksen – den styrer de neste ukene.",
+        "about": {
+          "what": "Ekte 1RM: den tyngste repen du klarer med godkjent teknikk. Den erstatter steg 1 hver 4. runde.",
+          "why": "Fasiten. Testen viser om programmet virker, og bestemmer vektene for de neste ukene.",
+          "how": [
+            "Oppvarming: kroppsvekt ×5, +20 ×3, +35 ×2, +45 ×1",
+            "Deretter singler i hopp på 2,5–5 kg med 3–5 min pause",
+            "Godkjent rep: start fra strake armer, haka over stanga, ingen kipping"
+          ],
+          "avoid": [
+            "Å teste når du er sliten, så legg testen etter en lett dag",
+            "Flere bom på rad: ett bom og du er ferdig"
+          ],
+          "progress": "Logg maksen. Den bestemmer de nye vektene: singel ca. 90–95 % og trippel ca. 85–90 % av ny 1RM."
+        }
       }
     }
   },

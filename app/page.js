@@ -25,6 +25,7 @@ import { coachLine, paceStatus } from "../lib/coach";
 import { CountUp, SectionNav, WeekSwitch, RestButton, GoalConfetti, SunChip, StrengthBlock, SplitLogo } from "./ui";
 import { routePath } from "../lib/route";
 import { getRestDays, storeConfigured } from "../lib/store";
+import { RotationInfoButton, RotationTrack } from "./rotation-sheet";
 
 export const revalidate = 600; // hent Strava på nytt hvert 10. minutt
 
@@ -72,7 +73,11 @@ function RotationBlock({ rkey, today }) {
   const next = list[0];
   if (!next) return null;
   const started = today >= rot.anchorDate;
+  const items = rot.test ? [...rot.cycle, rot.test] : rot.cycle;
   const nextTest = rot.testEvery ? upcomingRotation(rkey, today, rot.testEvery * rot.cycle.length + 1).find((x) => x.item.isTest) : null;
+  const testText = nextTest
+    ? `${nextTest.date === today ? "i dag" : `${DAY_LONG[weekday(nextTest.date) - 1].toLowerCase()} ${shortDate(nextTest.date)}`} · hver ${rot.testEvery}. runde, i stedet for steg 1`
+    : null;
   return (
     <div className="rot-block">
       <h3 className="rot-h">{rot.title}</h3>
@@ -86,6 +91,7 @@ function RotationBlock({ rkey, today }) {
           <h4 className="bk-name">{next.item.name}</h4>
           <p className="bk-dose">{next.item.dose}</p>
           <p className="bk-cue">{next.item.cue}</p>
+          <RotationInfoButton rkey={rkey} index={next.item.isTest ? rot.cycle.length : next.item.index} />
           <Level n={next.item.level} label={next.item.intensity} />
           <span className="bk-num" aria-hidden>
             {String(next.item.index + 1).padStart(2, "0")}
@@ -93,22 +99,14 @@ function RotationBlock({ rkey, today }) {
         </article>
         <div className="bk-side">
           <div className="card bk-track-card">
-            <p className="eyebrow">Rotasjonen</p>
-            <ol className="bk-track">
-              {rot.cycle.map((c, i) => (
-                <li key={c.key} className={i === next.item.index ? "on" : ""}>
-                  <span className="bk-step">{i + 1}</span>
-                  <span className="bk-tag">{c.tag}</span>
-                  <Level n={c.level} />
-                </li>
-              ))}
-            </ol>
-            {nextTest && (
-              <p className="bk-test">
-                <span className="bk-test-k">1RM-test</span>
-                {nextTest.date === today ? "i dag" : `${DAY_LONG[weekday(nextTest.date) - 1].toLowerCase()} ${shortDate(nextTest.date)}`} · hver {rot.testEvery}. runde, i stedet for steg 1
-              </p>
-            )}
+            <RotationTrack
+              rkey={rkey}
+              title={rot.title}
+              items={items}
+              activeIndex={next.item.index}
+              testIndex={rot.test ? rot.cycle.length : -1}
+              testText={testText}
+            />
           </div>
           <div className="card bk-cal">
             <p className="eyebrow">Deretter</p>
