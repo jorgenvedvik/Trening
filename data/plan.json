@@ -159,20 +159,20 @@
     {
       "day": 1,
       "name": "Mandag",
-      "run": "easy",
-      "share": 0.42,
-      "runLabel": "Rolig"
+      "run": null
     },
     {
       "day": 2,
       "name": "Tirsdag",
-      "run": null
+      "run": "easy",
+      "share": 0.25,
+      "runLabel": "Kort og veldig rolig"
     },
     {
       "day": 3,
       "name": "Onsdag",
       "run": "quality",
-      "share": 0.33,
+      "share": 0.45,
       "runLabel": "Rolig eller terskel"
     },
     {
@@ -184,8 +184,8 @@
       "day": 5,
       "name": "Fredag",
       "run": "easy",
-      "share": 0.25,
-      "runLabel": "Veldig rolig",
+      "share": 0.3,
+      "runLabel": "Kort og rolig",
       "fromWeek": 5
     },
     {
