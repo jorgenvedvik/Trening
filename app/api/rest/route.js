@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { timingSafeEqual, scryptSync } from "node:crypto";
 import plan from "../../../data/plan.json";
-import { addRestDay, removeRestDay, storeConfigured, REST_TAG } from "../../../lib/store";
+import { addRestDay, removeRestDay, getRestDays, storeConfigured, REST_TAG } from "../../../lib/store";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -53,7 +53,12 @@ export async function POST(request) {
   return NextResponse.json({ ok: true });
 }
 
-// GET: viser bare om lagringen er koblet til (ingen data)
+// GET: om lagringen er koblet til, og hviledagene fra knappen (bare datoer).
+// Brukes av Split-widgeten, som ellers bare ser plan.json.
 export async function GET() {
-  return NextResponse.json({ storage: storeConfigured() }, { headers: { "Cache-Control": "no-store" } });
+  const days = storeConfigured() ? await getRestDays() : [];
+  return NextResponse.json(
+    { storage: storeConfigured(), restDays: days },
+    { headers: { "Cache-Control": "no-store", "Access-Control-Allow-Origin": "*" } },
+  );
 }
