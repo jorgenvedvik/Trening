@@ -16,6 +16,7 @@ import {
   legsModeFor,
   rotationKeyFor,
   upcomingRotation,
+  activeRoundStart,
   seasonWeeks,
   zoneOf,
 } from "../lib/plan";
@@ -69,12 +70,14 @@ function strengthText(d) {
 }
 
 /** Én rotasjon: neste økt → bane med fire steg → kalender. */
-function RotationBlock({ rkey, today }) {
+function RotationBlock({ rkey, today, roundStart }) {
   const rot = plan.rotations[rkey];
-  const list = upcomingRotation(rkey, today, 7);
+  // Alle rotasjonene viser samme runde (push → legs → pull), så stegnummeret er likt
+  const list = upcomingRotation(rkey, roundStart ?? today, 7);
   const next = list[0];
   if (!next) return null;
-  const started = today >= rot.anchorDate;
+  const started = plan.split.sync ? true : today >= rot.anchorDate;
+  const done = next.date < today;
   const items = rot.test ? [...rot.cycle, rot.test] : rot.cycle;
   const nextTest = rot.testEvery ? upcomingRotation(rkey, today, rot.testEvery * rot.cycle.length + 1).find((x) => x.item.isTest) : null;
   const testText = nextTest
@@ -86,7 +89,9 @@ function RotationBlock({ rkey, today }) {
       <div className="bk">
         <article className="bk-next">
           <p className="eyebrow">
-            {next.date === today
+            {done
+              ? `Gjort · ${DAY_LONG[weekday(next.date) - 1].toLowerCase()} ${shortDate(next.date)}`
+              : next.date === today
               ? "I dag"
               : `${started ? "Neste" : "Starter"} ${rot.noun} · ${DAY_LONG[weekday(next.date) - 1].toLowerCase()} ${shortDate(next.date)}`}
           </p>
@@ -410,7 +415,7 @@ export default async function Page() {
           </div>
           <div className="rots">
             {Object.keys(plan.rotations).map((k) => (
-              <RotationBlock key={k} rkey={k} today={today} />
+              <RotationBlock key={k} rkey={k} today={today} roundStart={plan.split.sync ? activeRoundStart(today) : null} />
             ))}
           </div>
         </section>
