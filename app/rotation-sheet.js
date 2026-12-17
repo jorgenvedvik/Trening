@@ -186,7 +186,7 @@ export function RotationTrack({ rkey, title, items, activeIndex, testIndex = -1,
           Om variantene
         </button>
       </div>
-      <ol className="bk-track">
+      <ol className="bk-track" style={{ gridTemplateColumns: `repeat(${cycleLen}, 1fr)` }}>
         {items.slice(0, cycleLen).map((c, i) => (
           <li key={c.key} className={i === activeIndex ? "on" : ""}>
             <button type="button" className="bk-track-btn" aria-haspopup="dialog" aria-label={`${i + 1}. ${c.name} – les mer`} onClick={() => show(i)}>

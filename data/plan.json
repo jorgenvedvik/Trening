@@ -272,7 +272,7 @@
   "strength": {
     "legs": {
       "title": "Legs",
-      "subtitle": "Tung og moderat veksler. Moderat når legday lander dagen før eller samme dag som langturen, og i deload-uker. Alt hoftehengsel bor her.",
+      "subtitle": "To rotasjoner: tung (knebøy → markløft → enbein) og moderat (kne/sene → bakkjede → legg/spenst). Moderat tirsdag (før terskelen), fredag/lørdag (før/på langturen) og i deload-uker – ellers tung. Alt hoftehengsel bor her.",
       "slots": [
         {
           "purpose": "Reaktivt (først, mens du er fersk)",
@@ -280,43 +280,15 @@
             "Pogo hops",
             "Enbeins pogos"
           ],
-          "dose": "3×20, lav amplitude"
+          "dose": "2×20, lav amplitude"
         },
         {
-          "purpose": "Tung quad",
+          "purpose": "Dagens hovedløft",
+          "rotation": "legs",
           "options": [
-            "Knebøy",
-            "Hack squat",
-            "Leg press"
+            "Se rotasjonen"
           ],
-          "dose": "Tung: 4×5 · Moderat: 3×8–10"
-        },
-        {
-          "purpose": "Hoftehengsel",
-          "options": [
-            "RDL",
-            "Markløft",
-            "Hip thrust"
-          ],
-          "dose": "3×6–8"
-        },
-        {
-          "purpose": "Eksentrisk enbein (kneforsikring)",
-          "options": [
-            "Slant-board enbeins knebøy",
-            "Step-down",
-            "Tung split squat"
-          ],
-          "dose": "3×8, 3 sek ned"
-        },
-        {
-          "purpose": "Hofte / frontalplan",
-          "options": [
-            "Copenhagen plank",
-            "Kabel-abduksjon",
-            "Banded side-steps"
-          ],
-          "dose": "2–3 sett"
+          "dose": "Etter rotasjon"
         },
         {
           "purpose": "Legg",
@@ -324,7 +296,7 @@
             "Bøyd kne (soleus)",
             "Strakt kne (gastroc)"
           ],
-          "dose": "3×15 hver, full ROM – begge"
+          "dose": "2–3×12–15 hver – begge"
         },
         {
           "purpose": "Tibialis",
@@ -336,7 +308,7 @@
           "dose": "2×20"
         }
       ],
-      "note": "Blir økta for lang: kutt legg til 2 sett – ikke det eksentriske enbeinsarbeidet."
+      "note": "Blir økta for lang: kutt legg til 2 sett – ikke hovedløftene eller det eksentriske enbeinsarbeidet."
     },
     "push": {
       "title": "Push",
@@ -705,10 +677,172 @@
           "progress": "Logg maksen. Den bestemmer de nye vektene: singel ca. 90–95 % og trippel ca. 85–90 % av ny 1RM."
         }
       }
+    },
+    "legsTung": {
+      "_note": "Roterer kun på TUNGE legdager (legsModeFor). anchorDate = første dag rotasjonen gjelder; steg 1 = første tunge legday fra og med da.",
+      "title": "Legs · tung",
+      "strength": "legs",
+      "mode": "tung",
+      "noun": "tung legday",
+      "anchorDate": "2026-12-18",
+      "cycle": [
+        {
+          "key": "squat",
+          "name": "Tung knebøy",
+          "tag": "Knebøy",
+          "intensity": "tung",
+          "level": 3,
+          "dose": "Knebøy 4×3–5 @ ~80–85 %, 2 i reserve · RDL 3×6 · Copenhagen 2×20–30 s",
+          "cue": "Få, tunge reps – stopp med 2 i reserve. Kraft, ikke utmattelse. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
+          "about": {
+            "what": "Hovedøkta for tung, bilateral quad-styrke, med RDL som bakkjede-motvekt.",
+            "why": "Tunge løft (≥ 80 %) er den styrkeformen med best dokumentert effekt på løpsøkonomi. Lave reps uten å gå til failure gir nevral styrke med lite støl – det som minst forstyrrer løpingen de neste dagene.",
+            "how": [
+              "Oppvarming: pogos, så stang ×8, ×5, ×3 opp mot arbeidsvekt",
+              "Kontrollert ned, eksplosivt opp – hver rep like rask",
+              "RDL: hoftene bakover, nøytral rygg, stopp når hamstringen strammer",
+              "Copenhagen: kort spak (kne på benken) hvis lyska protesterer"
+            ],
+            "avoid": [
+              "Å gå til failure – det koster dager på løpingen",
+              "Ekstra sett «fordi det gikk lett»",
+              "Å presse gjennom smerte foran i kneet"
+            ],
+            "progress": "Går alle sett med 5 reps og 2 i reserve: +2,5 kg neste gang."
+          }
+        },
+        {
+          "key": "hinge",
+          "name": "Tung markløft",
+          "tag": "Markløft",
+          "intensity": "tung",
+          "level": 3,
+          "dose": "Trap bar-markløft 4×3–5 @ ~80–85 %, 2 i reserve · Front squat eller hack squat 3×5 · Kabel-abduksjon 2×12/side",
+          "cue": "Hoftehengsel tungt, kne-dominant som nummer to. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
+          "about": {
+            "what": "Den tunge bakkjede-dagen: tungt hoftehengsel, med en lettere kne-øvelse etterpå.",
+            "why": "Hofteekstensjon er motoren i løpesteget, særlig i motbakke og når farta øker. Trap bar gir mest vekt med minst stress på korsryggen. Front squat/hack squat holder quad-styrken ved like uten en ny tung knebøy-dag.",
+            "how": [
+              "Trap bar: høye håndtak de første øktene",
+              "Skyv gulvet vekk, hold stanga tett",
+              "Front squat: albuene høyt, sitt rett ned",
+              "Abduksjon: rolig, stå oppreist og ikke len deg"
+            ],
+            "avoid": [
+              "Å runde ryggen for å få opp siste rep",
+              "Konkurranse-singler – maks tester du ikke her"
+            ],
+            "progress": "Alle reps rene med 2 i reserve: +2,5–5 kg neste gang."
+          }
+        },
+        {
+          "key": "unilateral",
+          "name": "Tung enbein",
+          "tag": "Enbein",
+          "intensity": "tung",
+          "level": 3,
+          "dose": "Bulgarsk split squat 4×5/bein, 2 i reserve · Hip thrust 4×5–6 · Step-down 2×8/bein, 3 sek ned",
+          "cue": "Tung styrke ett bein om gangen – slik løping faktisk belaster. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
+          "about": {
+            "what": "Tung enbeinsstyrke med frontalplankontroll innbakt, pluss tung hip thrust for setet.",
+            "why": "Løping er enbeinshopp. Et bein må tåle og kontrollere hele kroppsvekta mange ganger, uten at kneet faller inn eller bekkenet synker. Det er der løperkne og IT-bånd-plager pleier å starte. Tung bilateral styrke overføres ikke automatisk dit.",
+            "how": [
+              "Manualer eller stang – det du kan laste tyngst med god kontroll",
+              "Kneet i linje med 2.–3. tå hele veien",
+              "Svakeste bein først, samme reps på begge",
+              "Step-down: hælen kysser gulvet, ikke slipp deg ned"
+            ],
+            "avoid": [
+              "At kneet kollapser innover på vei opp",
+              "At bekkenet vrir seg for å hjelpe"
+            ],
+            "progress": "Alle sett med 5 reps og god kontroll: +2 kg per manual neste gang."
+          }
+        }
+      ]
+    },
+    "legsModerat": {
+      "_note": "Roterer kun på MODERATE legdager: tirsdag (før terskelen onsdag), fredag/lørdag (før/på langturen) og deload-uker.",
+      "title": "Legs · moderat",
+      "strength": "legs",
+      "mode": "moderat",
+      "noun": "moderat legday",
+      "anchorDate": "2026-12-18",
+      "cycle": [
+        {
+          "key": "knee",
+          "name": "Kne og quad-sene",
+          "tag": "Kne/sene",
+          "intensity": "moderat",
+          "level": 2,
+          "dose": "Slant-board enbeins knebøy 3×8, 3 sek ned · Leg extension 3×10, 3 sek ned · Spanish squat 4×45 s · Kabel-abduksjon 2×12",
+          "cue": "Kneforsikringa: lang, kontrollert nedfiring. Moderat vekt, ingen failure. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
+          "about": {
+            "what": "Eksentrisk og isometrisk quad-arbeid for kneet og patellasenen, uten tung stang.",
+            "why": "Kneet ditt har reagert på nedoverbakker og rask økning. Nettopp den belastningen – quad som bremser i lengdeposisjon – er det denne økta trener. Senen tilpasser seg tung, langsom belastning, og den tåler den uten å stjele friskhet fra langturen.",
+            "how": [
+              "Slant-board: 3 sek ned, rolig opp, kneet over tærne er greit",
+              "Leg extension: løft med to bein, senk med ett (3 sek)",
+              "Spanish squat: strikk bak knærne, len deg bakover, hold"
+            ],
+            "avoid": [
+              "Smerte over 3/10 i kneet – kutt dybden",
+              "Å legge på tempo – sakte er poenget"
+            ],
+            "progress": "Føles 3×8 lett med 3 sek ned: mer skrå planke eller manualer i hendene."
+          }
+        },
+        {
+          "key": "posterior",
+          "name": "Bakkjede og bekken",
+          "tag": "Bakkjede",
+          "intensity": "moderat",
+          "level": 2,
+          "dose": "Enbeins RDL 3×8/bein · Hip thrust 3×8–10 · Copenhagen 3×20–30 s · Step-down 2×8/bein",
+          "cue": "Sete, hamstring og bekkenkontroll. Moderat og kontrollert. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
+          "about": {
+            "what": "Enbeins hoftehengsel og frontalplan-arbeid – stabiliteten som holder bekkenet i vater når du løper.",
+            "why": "Svak bekkenkontroll gir knefall og bekkenfall i hvert steg. Enbeins RDL og Copenhagen trener akkurat det, med lav nok belastning til at det kan ligge dagen før langturen.",
+            "how": [
+              "Enbeins RDL: hold hoftene vannrett, stå på et bøyd kne",
+              "Hip thrust: 1 sek klem på toppen",
+              "Copenhagen: hold bekkenet høyt, ikke heng"
+            ],
+            "avoid": [
+              "Å vri hofta opp i enbeins RDL",
+              "Å svaie i korsryggen på hip thrust"
+            ],
+            "progress": "Når alle sett går med god kontroll: mer vekt eller 1–2 ekstra reps."
+          }
+        },
+        {
+          "key": "calf",
+          "name": "Legg, fot og spenst",
+          "tag": "Legg/spenst",
+          "intensity": "moderat",
+          "level": 2,
+          "dose": "Pogos → enbeins pogos 3×20 · Sittende leggløft (soleus) 4×8–10 tungt · Enbeins leggløft strakt kne 3×10/bein · Split squat 3×8 · Tibialis 3×20",
+          "cue": "Leggen er motoren i løpesteget – her får den tung last. Spenst i starten, mens du er fersk.",
+          "about": {
+            "what": "Tung legg-økt med fokus på soleus, pluss lav-volum spenst for akillessene og stivhet i ankelen.",
+            "why": "Soleus tar mer kraft per steg enn noen annen muskel i leggen. Hos maratonløpere henger større soleus og tykkere akillessene sammen med bedre tider. Spenst (pogos) gjør senene stivere og bedrer løpsøkonomien, særlig i rolig fart.",
+            "how": [
+              "Pogos: stive ankler, kort bakkekontakt, lav høyde",
+              "Soleus: tung vekt i sittende maskin, full ROM, 1 sek stopp i bunnen",
+              "Strakt kne: ett bein om gangen, sakte ned"
+            ],
+            "avoid": [
+              "Spenst hvis akillesen eller kneet er ømt – hopp over den delen",
+              "Halve reps i leggpressen"
+            ],
+            "progress": "Soleus: +5 kg når alle sett går til 10. Pogos: lengre serier eller enbein før høyere hopp."
+          }
+        }
+      ]
     }
   },
   "split": {
-    "_note": "Push → legs → pull på repeat, hver dag, uten fast ukedag. anchorDate er en push-dag. Legs er moderat når den lander fredag/lørdag (før/på langturen) eller i deload-uker, ellers veksler den tung/moderat. restDays: hviledager lagt inn via chat (slås sammen med knappens lagring). resets: [{date, type}] låser en dato til en økt og fortsetter rotasjonen derfra (brukes når jeg har ligget en dag bak).",
+    "_note": "Push → legs → pull på repeat, hver dag, uten fast ukedag. anchorDate er en push-dag. Legs er moderat tirsdag (før terskelen), fredag/lørdag (før/på langturen) og i deload-uker (legsModeratWeekdays, 1 = mandag); ellers tung. restDays: hviledager lagt inn via chat (slås sammen med knappens lagring). resets: [{date, type}] låser en dato til en økt og fortsetter rotasjonen derfra (brukes når jeg har ligget en dag bak).",
     "anchorDate": "2026-11-09",
     "sequence": [
       "push",
@@ -729,6 +863,11 @@
         "date": "2026-11-22",
         "type": "push"
       }
+    ],
+    "legsModeratWeekdays": [
+      2,
+      5,
+      6
     ]
   },
   "auth": {
