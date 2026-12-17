@@ -804,7 +804,12 @@
         "date": "2026-11-22",
         "type": "push"
       }
-    ]
+    ],
+    "sync": {
+      "_note": "Synkrone rotasjoner: push → legs → pull er én runde, og benk, legs og pullups står alltid på samme steg. anchorDate må være en push-dag; startIndex = posisjonen den runden (steg = startIndex % 4 + 1, runde = floor(startIndex / 4) + 1). Satt slik at pullup-økta 18.12 forblir steg 2 og 1RM-testen havner i runde 4.",
+      "anchorDate": "2026-12-15",
+      "startIndex": 9
+    }
   },
   "auth": {
     "_note": "Hash (scrypt) av passordet for «Hvile i dag»-knappen. PLAN_PASSWORD i Vercel overstyrer denne.",
