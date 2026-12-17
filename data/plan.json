@@ -272,7 +272,7 @@
   "strength": {
     "legs": {
       "title": "Legs",
-      "subtitle": "To rotasjoner: tung (knebøy → markløft → enbein) og moderat (kne/sene → bakkjede → legg/spenst). Moderat tirsdag (før terskelen), fredag/lørdag (før/på langturen) og i deload-uker – ellers tung. Alt hoftehengsel bor her.",
+      "subtitle": "Egen fast rotasjon på fire steg: tung → kne/sene → bakkjede → legg/spenst. Bare én tung dag per runde (ca. hver 12. dag) for å skåne kneet. Alt hoftehengsel bor her.",
       "slots": [
         {
           "purpose": "Reaktivt (først, mens du er fersk)",
@@ -678,97 +678,38 @@
         }
       }
     },
-    "legsTung": {
-      "_note": "Roterer kun på TUNGE legdager (legsModeFor). anchorDate = første dag rotasjonen gjelder; steg 1 = første tunge legday fra og med da.",
-      "title": "Legs · tung",
+    "legs": {
+      "_note": "Egen rotasjon kun for legdager, uavhengig av løpingen og ukedagen. Ett tungt steg og tre moderate: tung legday blir ca. hver 12. dag. anchorDate = første legday med rotasjonen, startIndex = steget den dagen.",
+      "title": "Legs",
       "strength": "legs",
-      "mode": "tung",
-      "noun": "tung legday",
+      "noun": "legday",
       "anchorDate": "2026-12-18",
+      "startIndex": 1,
       "cycle": [
         {
-          "key": "squat",
-          "name": "Tung knebøy",
-          "tag": "Knebøy",
+          "key": "tung",
+          "name": "Tung legday",
+          "tag": "Tung",
           "intensity": "tung",
           "level": 3,
-          "dose": "Knebøy 4×3–5 @ ~80–85 %, 2 i reserve · RDL 3×6 · Copenhagen 2×20–30 s",
-          "cue": "Få, tunge reps – stopp med 2 i reserve. Kraft, ikke utmattelse. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
+          "dose": "Knebøy 3×3–5 @ ~80–85 % · Trap bar-markløft 3×3–5 @ ~80–85 % · alt med 2 i reserve",
+          "cue": "Den eneste tunge dagen i rotasjonen. Få, tunge reps – kraft, ikke utmattelse. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
           "about": {
-            "what": "Hovedøkta for tung, bilateral quad-styrke, med RDL som bakkjede-motvekt.",
-            "why": "Tunge løft (≥ 80 %) er den styrkeformen med best dokumentert effekt på løpsøkonomi. Lave reps uten å gå til failure gir nevral styrke med lite støl – det som minst forstyrrer løpingen de neste dagene.",
+            "what": "Rotasjonens eneste tunge økt: tung knebøy og tungt hoftehengsel, med lavt volum.",
+            "why": "Tunge løft (≥ 80 %) gir best dokumentert effekt på løpsøkonomi, og du trenger lite for å holde på styrken du har. Én tung dag per runde (ca. hver 12. dag) holder styrken ved like uten å stable belastning på kneet, som har reagert når tunge legdager kom for tett.",
             "how": [
               "Oppvarming: pogos, så stang ×8, ×5, ×3 opp mot arbeidsvekt",
-              "Kontrollert ned, eksplosivt opp – hver rep like rask",
-              "RDL: hoftene bakover, nøytral rygg, stopp når hamstringen strammer",
-              "Copenhagen: kort spak (kne på benken) hvis lyska protesterer"
+              "Knebøy: kontrollert ned, eksplosivt opp, hver rep like rask",
+              "Trap bar: høye håndtak om du vil skåne kneet, skyv gulvet vekk",
+              "Stopp med 2 i reserve, ikke legg på ekstra sett"
             ],
             "avoid": [
-              "Å gå til failure – det koster dager på løpingen",
-              "Ekstra sett «fordi det gikk lett»",
-              "Å presse gjennom smerte foran i kneet"
+              "Failure, eller ekstra sett «fordi det gikk lett»",
+              "Å presse gjennom smerte foran i kneet: kutt dybden eller bytt til hack squat"
             ],
-            "progress": "Går alle sett med 5 reps og 2 i reserve: +2,5 kg neste gang."
+            "progress": "Går alle sett med 5 reps og 2 i reserve: +2,5 kg neste gang. Kjennes kneet neste morgen: samme vekt neste runde."
           }
         },
-        {
-          "key": "hinge",
-          "name": "Tung markløft",
-          "tag": "Markløft",
-          "intensity": "tung",
-          "level": 3,
-          "dose": "Trap bar-markløft 4×3–5 @ ~80–85 %, 2 i reserve · Front squat eller hack squat 3×5 · Kabel-abduksjon 2×12/side",
-          "cue": "Hoftehengsel tungt, kne-dominant som nummer to. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
-          "about": {
-            "what": "Den tunge bakkjede-dagen: tungt hoftehengsel, med en lettere kne-øvelse etterpå.",
-            "why": "Hofteekstensjon er motoren i løpesteget, særlig i motbakke og når farta øker. Trap bar gir mest vekt med minst stress på korsryggen. Front squat/hack squat holder quad-styrken ved like uten en ny tung knebøy-dag.",
-            "how": [
-              "Trap bar: høye håndtak de første øktene",
-              "Skyv gulvet vekk, hold stanga tett",
-              "Front squat: albuene høyt, sitt rett ned",
-              "Abduksjon: rolig, stå oppreist og ikke len deg"
-            ],
-            "avoid": [
-              "Å runde ryggen for å få opp siste rep",
-              "Konkurranse-singler – maks tester du ikke her"
-            ],
-            "progress": "Alle reps rene med 2 i reserve: +2,5–5 kg neste gang."
-          }
-        },
-        {
-          "key": "unilateral",
-          "name": "Tung enbein",
-          "tag": "Enbein",
-          "intensity": "tung",
-          "level": 3,
-          "dose": "Bulgarsk split squat 4×5/bein, 2 i reserve · Hip thrust 4×5–6 · Step-down 2×8/bein, 3 sek ned",
-          "cue": "Tung styrke ett bein om gangen – slik løping faktisk belaster. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
-          "about": {
-            "what": "Tung enbeinsstyrke med frontalplankontroll innbakt, pluss tung hip thrust for setet.",
-            "why": "Løping er enbeinshopp. Et bein må tåle og kontrollere hele kroppsvekta mange ganger, uten at kneet faller inn eller bekkenet synker. Det er der løperkne og IT-bånd-plager pleier å starte. Tung bilateral styrke overføres ikke automatisk dit.",
-            "how": [
-              "Manualer eller stang – det du kan laste tyngst med god kontroll",
-              "Kneet i linje med 2.–3. tå hele veien",
-              "Svakeste bein først, samme reps på begge",
-              "Step-down: hælen kysser gulvet, ikke slipp deg ned"
-            ],
-            "avoid": [
-              "At kneet kollapser innover på vei opp",
-              "At bekkenet vrir seg for å hjelpe"
-            ],
-            "progress": "Alle sett med 5 reps og god kontroll: +2 kg per manual neste gang."
-          }
-        }
-      ]
-    },
-    "legsModerat": {
-      "_note": "Roterer kun på MODERATE legdager: tirsdag (før terskelen onsdag), fredag/lørdag (før/på langturen) og deload-uker.",
-      "title": "Legs · moderat",
-      "strength": "legs",
-      "mode": "moderat",
-      "noun": "moderat legday",
-      "anchorDate": "2026-12-18",
-      "cycle": [
         {
           "key": "knee",
           "name": "Kne og quad-sene",
@@ -842,7 +783,7 @@
     }
   },
   "split": {
-    "_note": "Push → legs → pull på repeat, hver dag, uten fast ukedag. anchorDate er en push-dag. Legs er moderat tirsdag (før terskelen), fredag/lørdag (før/på langturen) og i deload-uker (legsModeratWeekdays, 1 = mandag); ellers tung. restDays: hviledager lagt inn via chat (slås sammen med knappens lagring). resets: [{date, type}] låser en dato til en økt og fortsetter rotasjonen derfra (brukes når jeg har ligget en dag bak).",
+    "_note": "Push → legs → pull på repeat, hver dag, uten fast ukedag. anchorDate er en push-dag. Tung eller moderat legs styres av beinrotasjonen (rotations.legs), ikke av ukedagen. restDays: hviledager lagt inn via chat (slås sammen med knappens lagring). resets: [{date, type}] låser en dato til en økt og fortsetter rotasjonen derfra (brukes når jeg har ligget en dag bak).",
     "anchorDate": "2026-11-09",
     "sequence": [
       "push",
@@ -863,11 +804,6 @@
         "date": "2026-11-22",
         "type": "push"
       }
-    ],
-    "legsModeratWeekdays": [
-      2,
-      5,
-      6
     ]
   },
   "auth": {

@@ -62,7 +62,7 @@ function Level({ n, label }) {
 const STR_SHORT = { push: "Push", pull: "Pull", legs: "Legs" };
 
 function strengthText(d) {
-  const r = rotationFor(rotationKeyFor(d.strength, d.date), d.date);
+  const r = rotationFor(rotationKeyFor(d.strength), d.date);
   if (!r) return d.strengthLabel;
   const mod = d.strength === "legs" && r.intensity === "moderat" ? "moderat · " : "";
   return `${STR_SHORT[d.strength]} · ${mod}${r.name}`;
@@ -166,7 +166,7 @@ export default async function Page() {
   const tEst = runEst(tPlan);
   const thr = estimateThreshold();
   const SPLIT_NAME = { push: "Push", legs: "Legs", pull: "Pull", rest: "Hvile" };
-  const tBench = tPlan ? rotationFor(rotationKeyFor(tPlan.strength, tPlan.date), tPlan.date) : null;
+  const tBench = tPlan ? rotationFor(rotationKeyFor(tPlan.strength), tPlan.date) : null;
   const weekMin = week ? week.days.reduce((s, d) => s + (runEst(d)?.mid ?? 0), 0) : 0;
   const runDays = week ? week.days.filter((d) => d.run) : [];
   const maxDayKm = Math.max(...(week?.days.map((d) => d.km ?? 0) ?? [0]), ...weekRuns.map((r) => r.km), 1);
@@ -406,7 +406,7 @@ export default async function Page() {
         <section id="rotasjon" className="sec anchor">
           <div className="sec-head">
             <h2>Rotasjon</h2>
-            <p>Fast rekkefølge. Benk på push-dager, pullups på pull-dager, og to beinrotasjoner – tung og moderat – på legdager.</p>
+            <p>Fast rekkefølge. Benk på push-dager, pullups på pull-dager, og beina på legdager – bare én tung legday per runde.</p>
           </div>
           <div className="rots">
             {Object.keys(plan.rotations).map((k) => (
