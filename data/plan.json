@@ -159,14 +159,14 @@
     {
       "day": 1,
       "name": "Mandag",
-      "run": null
+      "run": "easy",
+      "share": 0.25,
+      "runLabel": "Kort og veldig rolig"
     },
     {
       "day": 2,
       "name": "Tirsdag",
-      "run": "easy",
-      "share": 0.25,
-      "runLabel": "Kort og veldig rolig"
+      "run": null
     },
     {
       "day": 3,
@@ -272,7 +272,7 @@
   "strength": {
     "legs": {
       "title": "Legs",
-      "subtitle": "Egen fast rotasjon på fire steg: tung → kne/sene → bakkjede → legg/spenst. Bare én tung dag per runde (ca. hver 12. dag) for å skåne kneet. Alt hoftehengsel bor her.",
+      "subtitle": "Egen fast rotasjon på fire steg: tung knebøy → kne/sene → tungt markløft → legg/spenst. To tunge dager per runde med ulikt hovedløft, aldri knebøy og markløft tungt samme dag. Alt hoftehengsel bor her.",
       "slots": [
         {
           "purpose": "Reaktivt (først, mens du er fersk)",
@@ -679,7 +679,7 @@
       }
     },
     "legs": {
-      "_note": "Egen rotasjon kun for legdager, uavhengig av løpingen og ukedagen. Ett tungt steg og tre moderate: tung legday blir ca. hver 12. dag. anchorDate = første legday med rotasjonen, startIndex = steget den dagen.",
+      "_note": "Egen rotasjon kun for legdager, synkron med push/pull. To tunge steg per runde, med ulikt hovedløft: steg 1 tung knebøy (kneet), steg 3 tungt markløft (hofta). Ingen dag har både tung knebøy og tungt markløft. Steg 2 og 4 er moderate.",
       "title": "Legs",
       "strength": "legs",
       "noun": "legday",
@@ -688,19 +688,19 @@
       "cycle": [
         {
           "key": "tung",
-          "name": "Tung legday",
-          "tag": "Tung",
+          "name": "Tung knebøy",
+          "tag": "Tung knebøy",
           "intensity": "tung",
           "level": 3,
-          "dose": "Knebøy 3×3–5 @ ~80–85 % · Trap bar-markløft 3×3–5 @ ~80–85 % · alt med 2 i reserve",
-          "cue": "Den eneste tunge dagen i rotasjonen. Få, tunge reps – kraft, ikke utmattelse. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
+          "dose": "Knebøy 3×3–5 @ ~80–85 % · Bulgarsk split squat 2×8/bein, moderat · alt med 2 i reserve",
+          "cue": "Rotasjonens tunge knedag. Få, tunge reps – kraft, ikke utmattelse. Markløftet har fått sin egen dag (steg 3). Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
           "about": {
-            "what": "Rotasjonens eneste tunge økt: tung knebøy og tungt hoftehengsel, med lavt volum.",
-            "why": "Tunge løft (≥ 80 %) gir best dokumentert effekt på løpsøkonomi, og du trenger lite for å holde på styrken du har. Én tung dag per runde (ca. hver 12. dag) holder styrken ved like uten å stable belastning på kneet, som har reagert når tunge legdager kom for tett.",
+            "what": "Tung knebøy med lavt volum, pluss moderat enbeinsarbeid.",
+            "why": "Tunge løft (≥ 80 %) gir best dokumentert effekt på løpsøkonomi, og du trenger lite for å holde på styrken. Tungt hoftehengsel har flyttet til steg 3, så kneet og ryggen ikke får all tung last samme dag.",
             "how": [
               "Oppvarming: pogos, så stang ×8, ×5, ×3 opp mot arbeidsvekt",
               "Knebøy: kontrollert ned, eksplosivt opp, hver rep like rask",
-              "Trap bar: høye håndtak om du vil skåne kneet, skyv gulvet vekk",
+              "Split squat: moderat vekt, kontroll i bunnen",
               "Stopp med 2 i reserve, ikke legg på ekstra sett"
             ],
             "avoid": [
@@ -735,25 +735,27 @@
         },
         {
           "key": "posterior",
-          "name": "Bakkjede og bekken",
-          "tag": "Bakkjede",
-          "intensity": "moderat",
-          "level": 2,
-          "dose": "Enbeins RDL 3×8/bein · Hip thrust 3×8–10 · Copenhagen 3×20–30 s · Step-down 2×8/bein",
-          "cue": "Sete, hamstring og bekkenkontroll. Moderat og kontrollert. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
+          "name": "Tungt markløft og bakkjede",
+          "tag": "Markløft",
+          "intensity": "tung",
+          "level": 3,
+          "dose": "Markløft 3×3–5 @ ~80–85 %, 2 i reserve · Hip thrust 2×8 · Copenhagen 2×20–30 s · Step-down 2×8/bein",
+          "cue": "Rotasjonens tunge hoftedag. Tungt markløft, så lett bakkjede og bekken. Lander dagen på fredag eller lørdag (dagen før eller samme dag som langturen): bytt markløftet med enbeins RDL 3×8/bein. Alltid: pogo-oppvarming 2×20 lav amplitude først · legg (bøyd + strakt kne) 2–3×12–15 · tibialis 2×20 til slutt.",
           "about": {
-            "what": "Enbeins hoftehengsel og frontalplan-arbeid – stabiliteten som holder bekkenet i vater når du løper.",
-            "why": "Svak bekkenkontroll gir knefall og bekkenfall i hvert steg. Enbeins RDL og Copenhagen trener akkurat det, med lav nok belastning til at det kan ligge dagen før langturen.",
+            "what": "Tungt markløft med lavt volum, pluss lett arbeid for sete, innside lår og bekkenkontroll.",
+            "why": "Markløft er hofte-dominant og belaster kneet langt mindre enn knebøy, så du får tung last på bakkjeden uten å stable belastning på kneet. Sete og hamstring står for framdriften i løpesteget. Lite volum er nok: målet er styrke, ikke utmattelse som henger igjen til langturen.",
             "how": [
-              "Enbeins RDL: hold hoftene vannrett, stå på et bøyd kne",
-              "Hip thrust: 1 sek klem på toppen",
-              "Copenhagen: hold bekkenet høyt, ikke heng"
+              "Oppvarming: pogos, så stang ×5, ×5, ×3, ×2 opp mot arbeidsvekt",
+              "Stanga over midtfoten, tett inntil leggen, rett rygg, spenn før du drar",
+              "Skyv gulvet vekk, lås ut med setet – ikke len deg bakover",
+              "Ny start for hver rep (ingen sprett), stopp med 2 i reserve"
             ],
             "avoid": [
-              "Å vri hofta opp i enbeins RDL",
-              "Å svaie i korsryggen på hip thrust"
+              "Failure eller ekstra sett «fordi det gikk lett»",
+              "Rund korsrygg når settet blir tungt – da er vekta for høy",
+              "Tungt markløft dagen før langturen"
             ],
-            "progress": "Når alle sett går med god kontroll: mer vekt eller 1–2 ekstra reps."
+            "progress": "Går alle sett med 5 reps og 2 i reserve: +2,5–5 kg neste gang. Stiv korsrygg eller seige hamstrings på langturen: samme vekt neste runde."
           }
         },
         {
