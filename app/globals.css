@@ -958,3 +958,16 @@ html.rs-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .sun-disc, .moon, .star { animation: none; }
 }
+
+/* ---------- Dagens kort i mørk modus: vendetavla om natta ---------- */
+@media (prefers-color-scheme: dark) {
+  .today.has-imprint { background: #140f0e; color: #f3f1ec; box-shadow: inset 0 0 0 1px var(--line); }
+  .today.has-imprint .eyebrow { color: rgba(243, 241, 236, 0.8); }
+  .today.has-imprint .imprint { background: #140f0e !important; } /* overstyrer den oransje bunnen */
+  .today.has-imprint .tb { background: rgba(11, 12, 14, 0.93); box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1); }
+  .today.has-imprint .rest-btn { background: #2a2d33; color: #f3f1ec; box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.22); }
+  .today.has-imprint .rest-btn:hover { background: #363a41; color: var(--volt); }
+  .today.has-imprint .rest-form { background: rgba(28, 31, 36, 0.97); box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1); }
+  .today.has-imprint .rest-go { background: var(--signal); color: #0b0c0e; }
+  .today.has-imprint .rest-cancel { color: #b5b9c1; }
+}

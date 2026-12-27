@@ -11,6 +11,15 @@ import { HOP_EVENT, hopPose, hopTiming } from "../lib/hop";
 const SK = Math.tan((12 * Math.PI) / 180);
 const LIGHT = [255, 222, 170];
 const HOPPER = [255, 241, 216];
+const NIGHT = [20, 15, 14]; // bunnen i mørk modus, samme som i globals.css
+const SIGNAL = [255, 77, 26];
+
+/* Lyst: prikker i pulsfarge på en oransje bunn, og hopperen er lys.
+   Mørkt: samme regler, men prikkene gløder svakt i mørket, og hopperen er signaloransje som i logoen. */
+const THEMES = {
+  light: { pulse: (c) => mix(c, DEEP, 0.1), light: (c) => mix(c, LIGHT, 0.42), hopper: HOPPER },
+  dark: { pulse: (c) => mix(NIGHT, c, 0.2), light: (c) => mix(NIGHT, c, 0.5), hopper: SIGNAL },
+};
 const DEEP = [120, 8, 24];
 const RAMP = [
   [115, [255, 158, 84]],
@@ -77,7 +86,7 @@ function tile(ctx, x, y, size, sx, sy, color) {
   ctx.restore();
 }
 
-function paint(ctx, W, H, t, s, hop) {
+function paint(ctx, W, H, t, s, hop, theme) {
   const { cols, p, size, rows } = gridFor(W, H, s);
   const flock = 2 + s.sd / 6; // ujevn puls → mindre flokker
   // Tempoet dobles for hvert 14. slag: rolig tur på 142 ≈ 0,8×, terskel på 155 ≈ 1,6×, intervaller ≈ 2,6×
@@ -105,7 +114,7 @@ function paint(ctx, W, H, t, s, hop) {
         const ms = since - (d - 1) * 45;
         if (d < 3.6 && ms > 0) push = (size * 0.2 * Math.exp(-ms / 130) * Math.sin(ms / 48)) / d;
       }
-      tile(ctx, x, y + push, size, Math.abs(k), 1, k > 0 ? mix(c, DEEP, 0.1) : mix(c, LIGHT, 0.42));
+      tile(ctx, x, y + push, size, Math.abs(k), 1, k > 0 ? theme.pulse(c) : theme.light(c));
     }
   }
 
@@ -114,9 +123,9 @@ function paint(ctx, W, H, t, s, hop) {
     const { total } = hopTiming(hop.opts);
     const pose = hopPose(hop.ms, hop.opts);
     const glow = smooth(hop.ms / 140) * smooth((total + FADE - hop.ms) / FADE);
-    const base = mix(pulseColor(at(s.hr, clamp(tileX(hop.i, y, p, H) / W))), DEEP, 0.1);
+    const base = theme.pulse(pulseColor(at(s.hr, clamp(tileX(hop.i, y, p, H) / W))));
     // Prikken i logoen er 0,2 em bred, så løftet blir like høyt i forhold til størrelsen
-    tile(ctx, tileX(hop.i, y, p, H), y - (pose.lift / 0.2) * size, size, Math.abs(Math.cos(pose.angle)) * pose.sx, pose.sy, mix(base, HOPPER, glow));
+    tile(ctx, tileX(hop.i, y, p, H), y - (pose.lift / 0.2) * size, size, Math.abs(Math.cos(pose.angle)) * pose.sx, pose.sy, mix(base, theme.hopper, glow));
   }
 }
 const FADE = 700; // prikken gløder litt etter landing før den glir inn i tavla igjen
@@ -161,6 +170,8 @@ export function FlipBoard({ data }) {
     const ctx = cv?.getContext("2d");
     if (!ctx) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dark = window.matchMedia("(prefers-color-scheme: dark)");
+    let theme = dark.matches ? THEMES.dark : THEMES.light;
     let W = 0, H = 0, raf = 0, last = 0, t = 3, visible = true, hop = null;
 
     const size = () => {
@@ -170,7 +181,7 @@ export function FlipBoard({ data }) {
       cv.width = W * d;
       cv.height = H * d;
       ctx.setTransform(d, 0, 0, d, 0, 0);
-      if (W && H) paint(ctx, W, H, t, data, hop);
+      if (W && H) paint(ctx, W, H, t, data, hop, theme);
     };
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
@@ -181,7 +192,7 @@ export function FlipBoard({ data }) {
         hop.ms = now - hop.start;
         if (hop.ms > hopTiming(hop.opts).total + FADE) hop = null;
       }
-      if (W && H) paint(ctx, W, H, t, data, hop);
+      if (W && H) paint(ctx, W, H, t, data, hop, theme);
     };
     // Står stille når kortet er utenfor skjermen eller fanen er skjult
     const sync = () => {
@@ -195,6 +206,11 @@ export function FlipBoard({ data }) {
       if (spot) hop = { i: spot.i, j: spot.j, opts: e.detail, start: performance.now(), ms: 0 };
     };
     window.addEventListener(HOP_EVENT, onHop);
+    const onTheme = () => {
+      theme = dark.matches ? THEMES.dark : THEMES.light;
+      if (W && H) paint(ctx, W, H, t, data, hop, theme);
+    };
+    dark.addEventListener("change", onTheme);
     const ro = new ResizeObserver(size);
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
@@ -212,6 +228,7 @@ export function FlipBoard({ data }) {
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
       window.removeEventListener(HOP_EVENT, onHop);
+      dark.removeEventListener("change", onTheme);
     };
   }, [data]);
 
