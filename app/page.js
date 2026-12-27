@@ -25,6 +25,7 @@ import { fmtKm, DAY_SHORT, DAY_LONG } from "../lib/format";
 import { coachLine, paceStatus } from "../lib/coach";
 import { CountUp, SectionNav, WeekSwitch, RestButton, GoalConfetti, SunChip, StrengthBlock, SplitLogo } from "./ui";
 import { runImprint } from "../lib/imprint";
+import { FlipBoard } from "./flip-board";
 import { getRestDays, storeConfigured } from "../lib/store";
 import { RotationInfoButton, RotationTrack } from "./rotation-sheet";
 
@@ -211,7 +212,7 @@ export default async function Page() {
   if (gap >= 0.5) segs.push({ key: "rest", label: "Rest", km: gap });
 
   const todayWd = weekday(today);
-  // Bakgrunnen på dagens kort er et avtrykk av siste økt (se lib/imprint.js)
+  // Bakgrunnen på dagens kort er en vendetavle styrt av siste økt (se app/flip-board.js)
   const imprint = runImprint(runs[0], await getRunStreams(runs[0]?.id), plan.athlete.maxHr);
   // Uker man kan bla i: forrige, denne og fire fram
   const OFFSET_LABEL = { "-1": "Forrige uke", 0: "Denne uka", 1: "Neste uke" };
@@ -264,13 +265,7 @@ export default async function Page() {
         {/* ---------- I dag ---------- */}
         <section id="idag" className="hero anchor">
           <article className={`today rise ${imprint ? "has-imprint" : ""}`} style={{ "--i": 0 }}>
-            {imprint && (
-              <div className="imprint" aria-hidden>
-                {imprint.map((r, i) => (
-                  <i key={i} style={{ "--w": r.w, "--a": r.from, "--b": r.to, "--y": `${r.y}%`, "--g": r.gloss, "--i": i / imprint.length }} />
-                ))}
-              </div>
-            )}
+            {imprint && <FlipBoard data={imprint} />}
             <p className="eyebrow">
               {DAY_LONG[todayWd - 1]} {shortDate(today)} · uke {isoWeekNumber(today)}
             </p>

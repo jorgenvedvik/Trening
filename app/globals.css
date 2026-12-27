@@ -949,24 +949,12 @@ html.rs-lock { overflow: hidden; }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @media (max-width: 400px) { .sun { font-size: 10px; gap: 5px; } .sun-ic { width: 18px; height: 12px; } }
 
-/* ---------- Avtrykk av siste økt ----------
-   Riflet glass: hver ribbe er tre minutter. Verdiene regnes ut i lib/imprint.js. */
+/* ---------- Vendetavla bak dagens kort (app/flip-board.js) ---------- */
 .today.has-imprint::after { display: none; }
-.imprint {
-  position: absolute; z-index: -1; pointer-events: none;
-  inset: 0 -56px; display: flex;
-  transform: skewX(var(--slant));
-}
-.imprint i {
-  flex: var(--w) 1 0; min-width: 0; margin-right: -0.5px;
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, var(--g)), transparent 45%, rgba(11, 12, 14, calc(var(--g) * 0.8))),
-    linear-gradient(180deg, transparent calc(var(--y) - 12%), rgba(96, 0, 24, 0.24) calc(var(--y) + 16%), rgba(96, 0, 24, 0.12)),
-    linear-gradient(90deg, var(--a), var(--b));
-  animation: imprint 0.9s var(--ease) both;
-  animation-delay: calc(150ms + var(--i) * 900ms);
-}
-@keyframes imprint { from { opacity: 0; } }
+.today.has-imprint .eyebrow { color: rgba(11, 12, 14, 0.82); }
+.imprint { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.imprint canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s var(--ease); }
+.imprint canvas.on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .sun-disc, .moon, .star { animation: none; }
 }
