@@ -69,6 +69,32 @@ function strengthText(d) {
   return `${STR_SHORT[d.strength]} · ${mod}${r.name}`;
 }
 
+/** Løpeseksjonen for én dag. Vises alltid: løpt tur (planlagt eller ikke), planlagt tur, eller tom. */
+function DayRun({ d, dayRuns, today }) {
+  const got = dayRuns.reduce((s, r) => s + r.km, 0);
+  if (got > 0) {
+    const time = dayRuns.reduce((s, r) => s + r.movingTime, 0);
+    return (
+      <>
+        <p className="day-done">
+          ✓ {fmtKm(got)} km <span className="day-est">· {formatDuration(time)}</span>
+        </p>
+        <p className="day-note">{d.run ? `Planlagt ${fmtKm(d.km)} km` : "Utenom planen"}</p>
+      </>
+    );
+  }
+  if (!d.run) return <p className="day-run day-off">{d.extra ?? (d.date < today ? "Ingen løping" : "Ikke planlagt")}</p>;
+  if (d.date < today) return <p className="day-run day-off">Ikke løpt · planlagt {fmtKm(d.km)} km</p>;
+  const est = runEst(d);
+  return (
+    <p className={`day-run z${RUN_ZONE[d.run]}`}>
+      <span className="zdot" />
+      {d.runLabel} {fmtKm(d.km)} km
+      {est && <span className="day-est"> · ≈ {fmtMin(est.mid)}</span>}
+    </p>
+  );
+}
+
 /** Én rotasjon: neste økt → bane med fire steg → kalender. */
 function RotationBlock({ rkey, today, roundStart }) {
   const rot = plan.rotations[rkey];
@@ -174,7 +200,15 @@ export default async function Page() {
   const tBench = tPlan ? rotationFor(rotationKeyFor(tPlan.strength), tPlan.date) : null;
   const weekMin = week ? week.days.reduce((s, d) => s + (runEst(d)?.mid ?? 0), 0) : 0;
   const runDays = week ? week.days.filter((d) => d.run) : [];
-  const maxDayKm = Math.max(...(week?.days.map((d) => d.km ?? 0) ?? [0]), ...weekRuns.map((r) => r.km), 1);
+  // Fremdriftslinja følger dagene jeg faktisk løp, så planlagte turer som gjenstår, så det som mangler opp til målet
+  const segs = (week?.days ?? []).flatMap((d) => {
+    const got = weekRuns.filter((r) => r.date === d.date).reduce((s, r) => s + r.km, 0);
+    if (got > 0) return [{ key: d.day, label: DAY_SHORT[d.day - 1], km: got, done: true, today: d.date === today }];
+    if (d.run && d.date >= today) return [{ key: d.day, label: DAY_SHORT[d.day - 1], km: d.km }];
+    return [];
+  });
+  const gap = (target ?? 0) - segs.reduce((s, x) => s + x.km, 0);
+  if (gap >= 0.5) segs.push({ key: "rest", label: "Rest", km: gap });
 
   const todayWd = weekday(today);
   // Siste tur med rute tegnes bak dagens kort i stedet for fartsstripene (endene klippet, bare tegneflate-koordinater)
@@ -194,8 +228,8 @@ export default async function Page() {
         1
       ),
     }));
-  // På søndag er uka i praksis ferdig – vis neste uke først
-  const defaultOffset = todayWd === 7 && weekViews.some((v) => v.offset === 1) ? 1 : 0;
+  // Alltid denne uka først, også på søndag – ellers forsvinner ukas turer fra visningen
+  const defaultOffset = 0;
 
   const nextWeek = weekFor(addDays(monday, 7));
   const nextRun =
@@ -256,9 +290,9 @@ export default async function Page() {
                   </p>
                 </StrengthBlock>
               )}
-              {tPlan?.run ? (
+              {tPlan?.run || doneToday ? (
                 <div className={`tb ${doneToday ? "tb-done" : ""}`}>
-                  <p className="tb-k">Løping · {tPlan.run === "long" ? "på dagtid" : "på kvelden"}</p>
+                  <p className="tb-k">Løping{!tPlan?.run ? " · utenom planen" : tPlan.run === "long" ? " · på dagtid" : " · på kvelden"}</p>
                   <p className="tb-v">
                     {doneToday ? `✓ ${fmtKm(doneTodayKm)} km` : `${fmtKm(tPlan.km)} km`}
                     {!doneToday && tEst && <span className="tb-time"> ≈ {fmtMin(tEst.mid)}</span>}
@@ -309,22 +343,18 @@ export default async function Page() {
               <span className="km-of">/ {fmtKm(target)}</span>
             </p>
 
-            {/* Segmentert fremdrift: én skrå blokk per løpedag, bredde = planlagte km */}
+            {/* Segmentert fremdrift: én skrå blokk per tur, bredde = km */}
             <div className="segs" aria-label={`${fmtKm(weekKm)} av ${fmtKm(target)} km`}>
-              {runDays.map((d, i) => {
-                const got = weekRuns.filter((r) => r.date === d.date).reduce((s, r) => s + r.km, 0);
-                const fill = Math.min(1, got / d.km);
-                return (
-                  <div key={d.day} className="seg" style={{ flexGrow: d.km, "--i": i }}>
-                    <div className="seg-track">
-                      <div className={`seg-fill ${d.date === today ? "seg-today" : ""}`} style={{ "--f": fill }} />
-                    </div>
-                    <span className="seg-lab">
-                      {DAY_SHORT[d.day - 1]} <em>{fmtKm(d.km)}</em>
-                    </span>
+              {segs.map((x, i) => (
+                <div key={x.key} className="seg" style={{ flexGrow: x.km, "--i": i }}>
+                  <div className="seg-track">
+                    <div className={`seg-fill ${x.today ? "seg-today" : ""}`} style={{ "--f": x.done ? 1 : 0 }} />
                   </div>
-                );
-              })}
+                  <span className="seg-lab">
+                    {x.label} <em>{fmtKm(x.km)}</em>
+                  </span>
+                </div>
+              ))}
             </div>
 
             <dl className="km-stats">
@@ -369,11 +399,10 @@ export default async function Page() {
                 content: (
                   <ol className="week">
                     {v.week.days.map((d, i) => {
-                      const got = runs.filter((r) => r.date === d.date).reduce((s, r) => s + r.km, 0);
-                      const est = runEst(d);
+                      const dayRuns = runs.filter((r) => r.date === d.date);
+                      const got = dayRuns.reduce((s, r) => s + r.km, 0);
                       const isToday = d.date === today;
                       const past = d.date < today;
-                      const z = d.run ? RUN_ZONE[d.run] : null;
                       return (
                         <li key={d.day} className={`day rise ${isToday ? "day-now" : ""} ${past ? "day-past" : ""}`} style={{ "--i": i }}>
                           <div className="day-meta">
@@ -385,17 +414,14 @@ export default async function Page() {
                             {got > 0 && <div className="g-done" style={{ "--h": got / v.maxKm, "--i": i }} />}
                           </div>
                           <div className="day-body">
-                            <p className="day-str">{strengthText(d)}</p>
-                            {d.run ? (
-                              <p className={`day-run z${z}`}>
-                                <span className="zdot" />
-                                {d.runLabel} {fmtKm(d.km)} km
-                                {est && <span className="day-est"> · ≈ {fmtMin(est.mid)}</span>}
-                              </p>
-                            ) : (
-                              <p className="day-run day-off">{d.extra ?? "Ingen løping"}</p>
-                            )}
-                            {got > 0 && <p className="day-done">✓ {fmtKm(got)} km løpt</p>}
+                            <div className="day-sec">
+                              <p className="day-k">Styrke</p>
+                              <p className="day-str">{strengthText(d)}</p>
+                            </div>
+                            <div className="day-sec">
+                              <p className="day-k">Løping</p>
+                              <DayRun d={d} dayRuns={dayRuns} today={today} />
+                            </div>
                           </div>
                         </li>
                       );
