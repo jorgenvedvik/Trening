@@ -1,4 +1,4 @@
-import { getRuns, stravaConfigured } from "../lib/strava";
+import { getRuns, getRunStreams, stravaConfigured } from "../lib/strava";
 import {
   plan,
   weekFor,
@@ -24,7 +24,7 @@ import { osloToday, addDays, mondayOf, weekday, isoWeekNumber, shortDate, format
 import { fmtKm, DAY_SHORT, DAY_LONG } from "../lib/format";
 import { coachLine, paceStatus } from "../lib/coach";
 import { CountUp, SectionNav, WeekSwitch, RestButton, GoalConfetti, SunChip, StrengthBlock, SplitLogo } from "./ui";
-import { routePath } from "../lib/route";
+import { runImprint } from "../lib/imprint";
 import { getRestDays, storeConfigured } from "../lib/store";
 import { RotationInfoButton, RotationTrack } from "./rotation-sheet";
 
@@ -211,9 +211,8 @@ export default async function Page() {
   if (gap >= 0.5) segs.push({ key: "rest", label: "Rest", km: gap });
 
   const todayWd = weekday(today);
-  // Siste tur med rute tegnes bak dagens kort i stedet for fartsstripene (endene klippet, bare tegneflate-koordinater)
-  const routeRun = runs.find((r) => r.polyline);
-  const route = routeRun ? routePath(routeRun.polyline, 360, 260) : null;
+  // Bakgrunnen på dagens kort er et avtrykk av siste økt (se lib/imprint.js)
+  const imprint = runImprint(runs[0], await getRunStreams(runs[0]?.id), plan.athlete.maxHr);
   // Uker man kan bla i: forrige, denne og fire fram
   const OFFSET_LABEL = { "-1": "Forrige uke", 0: "Denne uka", 1: "Neste uke" };
   const weekViews = [-1, 0, 1, 2, 3, 4]
@@ -264,11 +263,13 @@ export default async function Page() {
       <main className="wrap">
         {/* ---------- I dag ---------- */}
         <section id="idag" className="hero anchor">
-          <article className={`today rise ${route ? "has-route" : ""}`} style={{ "--i": 0 }}>
-            {route && (
-              <svg className="route" viewBox={`0 0 ${route.w} ${route.h}`} preserveAspectRatio="xMidYMid meet" aria-hidden>
-                <path className="route-line" d={route.d} pathLength="1" />
-              </svg>
+          <article className={`today rise ${imprint ? "has-imprint" : ""}`} style={{ "--i": 0 }}>
+            {imprint && (
+              <div className="imprint" aria-hidden>
+                {imprint.map((r, i) => (
+                  <i key={i} style={{ "--w": r.w, "--a": r.from, "--b": r.to, "--y": `${r.y}%`, "--g": r.gloss, "--i": i / imprint.length }} />
+                ))}
+              </div>
             )}
             <p className="eyebrow">
               {DAY_LONG[todayWd - 1]} {shortDate(today)} · uke {isoWeekNumber(today)}

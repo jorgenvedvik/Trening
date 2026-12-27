@@ -949,21 +949,24 @@ html.rs-lock { overflow: hidden; }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @media (max-width: 400px) { .sun { font-size: 10px; gap: 5px; } .sun-ic { width: 18px; height: 12px; } }
 
-/* ---------- Siste tur tegner seg selv bak dagens kort (erstatter fartsstripene) ----------
-   Rent illustrativt: stor, beskåret og tykk – konturen er poenget, ikke kartet. */
-.today.has-route::after { display: none; }
-.route {
+/* ---------- Avtrykk av siste økt ----------
+   Riflet glass: hver ribbe er tre minutter. Verdiene regnes ut i lib/imprint.js. */
+.today.has-imprint::after { display: none; }
+.imprint {
   position: absolute; z-index: -1; pointer-events: none;
-  left: -5%; top: -6%; width: 110%; height: 112%;
-  overflow: visible;
+  inset: 0 -56px; display: flex;
+  transform: skewX(var(--slant));
 }
-.route-line {
-  fill: none; stroke: rgba(11, 12, 14, 0.1); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round;
-  stroke-dasharray: 1; stroke-dashoffset: 1;
-  animation: route-draw 3.2s cubic-bezier(0.45, 0, 0.2, 1) .4s forwards;
+.imprint i {
+  flex: var(--w) 1 0; min-width: 0; margin-right: -0.5px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, var(--g)), transparent 45%, rgba(11, 12, 14, calc(var(--g) * 0.8))),
+    linear-gradient(180deg, transparent calc(var(--y) - 12%), rgba(96, 0, 24, 0.24) calc(var(--y) + 16%), rgba(96, 0, 24, 0.12)),
+    linear-gradient(90deg, var(--a), var(--b));
+  animation: imprint 0.9s var(--ease) both;
+  animation-delay: calc(150ms + var(--i) * 900ms);
 }
-@keyframes route-draw { to { stroke-dashoffset: 0; } }
+@keyframes imprint { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .route-line { animation: none; stroke-dashoffset: 0; }
   .sun-disc, .moon, .star { animation: none; }
 }
