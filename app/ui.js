@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { sunTimes } from "../lib/sun";
+import { HOP_EVENT } from "../lib/hop";
 
 const easeOutExpo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
@@ -374,6 +375,8 @@ function logoIntro(logo) {
 }
 
 function logoHop(logo, { h = 0.4, spin = 360, A = 170, settle = 320 } = {}) {
+  // Vendetavla på dagens kort lytter og lar en prikk hoppe i takt
+  window.dispatchEvent(new CustomEvent(HOP_EVENT, { detail: { h, spin, A, settle } }));
   const dot = logo.querySelector(".ldot");
   const i = logo.querySelector(".lii");
   i.style.transformOrigin = "50% 100%";

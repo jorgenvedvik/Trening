@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { HOP_EVENT, hopPose, hopTiming } from "../lib/hop";
 
 /* Vendetavla – bakgrunnen på dagens kort.
    Et skrått rutenett av logoprikker (−12°). Fra venstre mot høyre går økta fra start til slutt.
-   Hver prikk har to sider: pulsfargen og lyset. Et mykt støyfelt bestemmer hvilken side som vises. */
+   Hver prikk har to sider: pulsfargen og lyset. Et mykt støyfelt bestemmer hvilken side som vises.
+   Når prikken i logoen hopper, svarer en prikk på tavla med samme hopp, og naboene gir etter når den lander. */
 
 const SK = Math.tan((12 * Math.PI) / 180);
 const LIGHT = [255, 222, 170];
+const HOPPER = [255, 241, 216];
 const DEEP = [120, 8, 24];
 const RAMP = [
   [115, [255, 158, 84]],
@@ -54,20 +57,40 @@ function noise(x, y) {
   return lerp(lerp(h(i, j), h(i + 1, j), f), lerp(h(i, j + 1), h(i + 1, j + 1), f), g);
 }
 
-function paint(ctx, W, H, t, s) {
-  const cols = Math.round(clamp(s.minutes / 6.5, 9, 22)); // lengre økt → flere, mindre prikker
+/** Rutenettet for en økt: 20 min ≈ 8 kolonner, 50 ≈ 13, 2,5 t ≈ 22. Rotkurven gjør korte økter tydelig ulike. */
+function gridFor(W, H, s) {
+  const cols = Math.round(clamp(22 * Math.sqrt(s.minutes / 150), 6, 26));
   const p = W / cols;
+  return { cols, p, size: p * 0.82, rows: Math.ceil(H / p) + 1 };
+}
+const tileX = (i, y, p, H) => (i + 0.5) * p - (y - H / 2) * SK;
+
+function tile(ctx, x, y, size, sx, sy, color) {
+  ctx.fillStyle = css(color);
+  ctx.save();
+  ctx.translate(x, y + size / 2); // klem og strekk fra bunnen, som i logoen
+  ctx.transform(Math.max(0.04, sx), 0, -SK * sy, sy, 0, 0);
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(-size / 2, -size, size, size, size * 0.11);
+  else ctx.rect(-size / 2, -size, size, size);
+  ctx.fill();
+  ctx.restore();
+}
+
+function paint(ctx, W, H, t, s, hop) {
+  const { cols, p, size, rows } = gridFor(W, H, s);
   const flock = 2 + s.sd / 6; // ujevn puls → mindre flokker
-  const speed = s.mean / 146; // hardere økt → raskere vending
-  const size = p * 0.82;
-  const r = size * 0.11;
+  // Tempoet dobles for hvert 14. slag: rolig tur på 142 ≈ 0,8×, terskel på 155 ≈ 1,6×, intervaller ≈ 2,6×
+  const speed = clamp(2 ** ((s.mean - 146) / 14), 0.5, 2.6);
+  const since = hop ? hop.ms - hopTiming(hop.opts).land : -1;
 
   ctx.clearRect(0, 0, W, H);
-  for (let j = 0; j * p < H + p; j++) {
+  for (let j = 0; j < rows; j++) {
     const y = (j + 0.5) * p;
     for (let i = -4; i < cols + 5; i++) {
-      const x = (i + 0.5) * p - (y - H / 2) * SK;
+      const x = tileX(i, y, p, H);
       if (x < -p || x > W + p) continue;
+      if (hop && hop.i === i && hop.j === j) continue;
       const u = clamp(x / W);
       const v = y / W;
       const field =
@@ -75,17 +98,59 @@ function paint(ctx, W, H, t, s) {
         0.15 * Math.sin(t * 0.5 * speed + u * 4);
       const k = Math.cos(smooth((field - 0.38) / 0.24) * Math.PI); // 1 = pulssiden, −1 = lyssiden
       const c = pulseColor(at(s.hr, u));
-      ctx.fillStyle = css(k > 0 ? mix(c, DEEP, 0.1) : mix(c, LIGHT, 0.42));
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.transform(Math.max(0.04, Math.abs(k)), 0, -SK, 1, 0, 0);
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(-size / 2, -size / 2, size, size, r);
-      else ctx.rect(-size / 2, -size / 2, size, size);
-      ctx.fill();
-      ctx.restore();
+      // Landingen sender en liten dempet bølge ut til naboene
+      let push = 0;
+      if (since > 0) {
+        const d = Math.hypot(i - hop.i, j - hop.j);
+        const ms = since - (d - 1) * 45;
+        if (d < 3.6 && ms > 0) push = (size * 0.2 * Math.exp(-ms / 130) * Math.sin(ms / 48)) / d;
+      }
+      tile(ctx, x, y + push, size, Math.abs(k), 1, k > 0 ? mix(c, DEEP, 0.1) : mix(c, LIGHT, 0.42));
     }
   }
+
+  if (hop) {
+    const y = (hop.j + 0.5) * p;
+    const { total } = hopTiming(hop.opts);
+    const pose = hopPose(hop.ms, hop.opts);
+    const glow = smooth(hop.ms / 140) * smooth((total + FADE - hop.ms) / FADE);
+    const base = mix(pulseColor(at(s.hr, clamp(tileX(hop.i, y, p, H) / W))), DEEP, 0.1);
+    // Prikken i logoen er 0,2 em bred, så løftet blir like høyt i forhold til størrelsen
+    tile(ctx, tileX(hop.i, y, p, H), y - (pose.lift / 0.2) * size, size, Math.abs(Math.cos(pose.angle)) * pose.sx, pose.sy, mix(base, HOPPER, glow));
+  }
+}
+const FADE = 700; // prikken gløder litt etter landing før den glir inn i tavla igjen
+
+/** Velg en prikk som har fri plass å hoppe på: ikke bak tekst, bokser eller knapp. */
+function pickTile(cv, W, H, s) {
+  const { cols, p, size, rows } = gridFor(W, H, s);
+  const o = cv.getBoundingClientRect();
+  const card = cv.closest(".today");
+  const boxes = [...card.querySelectorAll(".tb, .rest-btn, .rest-form")].map((el) => el.getBoundingClientRect());
+  const text = [...card.querySelectorAll(".eyebrow, .today-head, .today-body")].flatMap((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return [...range.getClientRects()];
+  });
+  const hits = (list, x, top, bottom) =>
+    list.some((r) => x + size * 0.6 > r.left - o.left && x - size * 0.6 < r.right - o.left && bottom > r.top - o.top && top < r.bottom - o.top);
+  const free = [];
+  const ok = [];
+  for (let j = 1; j < rows; j++) {
+    const y = (j + 0.5) * p;
+    if (y + size / 2 > H) continue;
+    for (let i = -4; i < cols + 5; i++) {
+      const x = tileX(i, y, p, H);
+      if (x < size * 0.7 || x > W - size * 0.7) continue;
+      const top = y - size * 2.7;
+      if (hits(boxes, x, y - size / 2, y + size / 2)) continue;
+      if (hits(text, x, y - size / 2, y + size / 2)) continue;
+      ok.push({ i, j });
+      if (top > 0 && !hits(boxes, x, top, y) && !hits(text, x, top, y)) free.push({ i, j });
+    }
+  }
+  const list = free.length ? free : ok;
+  return list[Math.floor(Math.random() * list.length)] ?? null;
 }
 
 export function FlipBoard({ data }) {
@@ -96,7 +161,7 @@ export function FlipBoard({ data }) {
     const ctx = cv?.getContext("2d");
     if (!ctx) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let W = 0, H = 0, raf = 0, last = 0, t = 3, visible = true;
+    let W = 0, H = 0, raf = 0, last = 0, t = 3, visible = true, hop = null;
 
     const size = () => {
       const d = Math.min(2, window.devicePixelRatio || 1);
@@ -105,20 +170,31 @@ export function FlipBoard({ data }) {
       cv.width = W * d;
       cv.height = H * d;
       ctx.setTransform(d, 0, 0, d, 0, 0);
-      if (W && H) paint(ctx, W, H, t, data);
+      if (W && H) paint(ctx, W, H, t, data, hop);
     };
     const loop = (now) => {
       raf = requestAnimationFrame(loop);
-      if (now - last < 30) return; // ca. 30 bilder i sekundet holder, og sparer batteri
+      if (!hop && now - last < 30) return; // ca. 30 bilder i sekundet holder, og sparer batteri. Hoppet får full fart.
       t += Math.min(0.1, (now - last) / 1000);
       last = now;
-      if (W && H) paint(ctx, W, H, t, data);
+      if (hop) {
+        hop.ms = now - hop.start;
+        if (hop.ms > hopTiming(hop.opts).total + FADE) hop = null;
+      }
+      if (W && H) paint(ctx, W, H, t, data, hop);
     };
     // Står stille når kortet er utenfor skjermen eller fanen er skjult
     const sync = () => {
       cancelAnimationFrame(raf);
       if (!still && visible && !document.hidden) raf = requestAnimationFrame(loop);
     };
+    const onHop = (e) => {
+      if (still || !visible || document.hidden || !W) return;
+      // Dobbelthopp: samme prikk fortsetter
+      const spot = hop ?? pickTile(cv, W, H, data);
+      if (spot) hop = { i: spot.i, j: spot.j, opts: e.detail, start: performance.now(), ms: 0 };
+    };
+    window.addEventListener(HOP_EVENT, onHop);
     const ro = new ResizeObserver(size);
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
@@ -135,6 +211,7 @@ export function FlipBoard({ data }) {
       ro.disconnect();
       io.disconnect();
       document.removeEventListener("visibilitychange", sync);
+      window.removeEventListener(HOP_EVENT, onHop);
     };
   }, [data]);
 
