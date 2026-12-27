@@ -21,7 +21,7 @@ import {
   zoneOf,
 } from "../lib/plan";
 import { osloToday, addDays, mondayOf, weekday, isoWeekNumber, shortDate, formatDuration, formatPace } from "../lib/time";
-import { fmtKm, DAY_SHORT, DAY_LONG } from "../lib/format";
+import { fmtKm, runsText, DAY_SHORT, DAY_LONG } from "../lib/format";
 import { coachLine, paceStatus } from "../lib/coach";
 import { CountUp, SectionNav, WeekSwitch, RestButton, GoalConfetti, SunChip, StrengthBlock, SplitLogo } from "./ui";
 import { runImprint } from "../lib/imprint";
@@ -80,7 +80,7 @@ function DayRun({ d, dayRuns, today }) {
         <p className="day-done">
           ✓ {fmtKm(got)} km <span className="day-est">· {formatDuration(time)}</span>
         </p>
-        <p className="day-note">{d.run ? `Planlagt ${fmtKm(d.km)} km` : "Utenom planen"}</p>
+        <p className="day-note">{[runsText(dayRuns), d.run ? `Planlagt ${fmtKm(d.km)} km` : "Utenom planen"].filter(Boolean).join(" · ")}</p>
       </>
     );
   }
@@ -178,6 +178,11 @@ export default async function Page() {
   const todaysRuns = runs.filter((r) => r.date === today);
   const doneToday = todaysRuns.length > 0;
   const doneTodayKm = todaysRuns.reduce((s, r) => s + r.km, 0);
+  // Snittpuls for dagen, vektet etter hvor lenge hver tur varte
+  const hrRuns = todaysRuns.filter((r) => r.avgHr);
+  const doneTodayHr = hrRuns.length
+    ? Math.round(hrRuns.reduce((s, r) => s + r.avgHr * r.movingTime, 0) / hrRuns.reduce((s, r) => s + r.movingTime, 0))
+    : null;
 
   // Forventet km så langt i uka (dager som er passert + i dag hvis løpt)
   const expected = week
@@ -190,6 +195,7 @@ export default async function Page() {
   const coach = coachLine({
     tPlan,
     doneToday,
+    runsToday: todaysRuns.length,
     doneTodayKm,
     week,
     restToday: isRestDay(today),
@@ -203,8 +209,9 @@ export default async function Page() {
   const runDays = week ? week.days.filter((d) => d.run) : [];
   // Fremdriftslinja følger dagene jeg faktisk løp, så planlagte turer som gjenstår, så det som mangler opp til målet
   const segs = (week?.days ?? []).flatMap((d) => {
-    const got = weekRuns.filter((r) => r.date === d.date).reduce((s, r) => s + r.km, 0);
-    if (got > 0) return [{ key: d.day, label: DAY_SHORT[d.day - 1], km: got, done: true, today: d.date === today }];
+    const parts = weekRuns.filter((r) => r.date === d.date).map((r) => r.km).reverse(); // én blokk per tur, i rekkefølge
+    const got = parts.reduce((s, km) => s + km, 0);
+    if (got > 0) return [{ key: d.day, label: DAY_SHORT[d.day - 1], km: got, parts, done: true, today: d.date === today }];
     if (d.run && d.date >= today) return [{ key: d.day, label: DAY_SHORT[d.day - 1], km: d.km }];
     return [];
   });
@@ -293,12 +300,13 @@ export default async function Page() {
                     {doneToday ? `✓ ${fmtKm(doneTodayKm)} km` : `${fmtKm(tPlan.km)} km`}
                     {!doneToday && tEst && <span className="tb-time"> ≈ {fmtMin(tEst.mid)}</span>}
                   </p>
+                  {todaysRuns.length > 1 && <p className="tb-s">{runsText(todaysRuns)}</p>}
                   <p className="tb-s">
                     {doneToday
                       ? [
                           formatDuration(todaysRuns.reduce((s, r) => s + r.movingTime, 0)),
                           formatPace(todaysRuns.reduce((s, r) => s + r.movingTime, 0), doneTodayKm),
-                          todaysRuns[0]?.avgHr ? `snittpuls ${todaysRuns[0].avgHr}` : null,
+                          doneTodayHr ? `snittpuls ${doneTodayHr}` : null,
                         ]
                           .filter(Boolean)
                           .join(" · ")
@@ -343,11 +351,16 @@ export default async function Page() {
             <div className="segs" aria-label={`${fmtKm(weekKm)} av ${fmtKm(target)} km`}>
               {segs.map((x, i) => (
                 <div key={x.key} className="seg" style={{ flexGrow: x.km, "--i": i }}>
-                  <div className="seg-track">
-                    <div className={`seg-fill ${x.today ? "seg-today" : ""}`} style={{ "--f": x.done ? 1 : 0 }} />
+                  <div className="seg-parts">
+                    {(x.parts ?? [x.km]).map((km, n) => (
+                      <div key={n} className="seg-track" style={{ flexGrow: km }}>
+                        <div className={`seg-fill ${x.today ? "seg-today" : ""}`} style={{ "--f": x.done ? 1 : 0 }} />
+                      </div>
+                    ))}
                   </div>
                   <span className="seg-lab">
-                    {x.label} <em>{fmtKm(x.km)}</em>
+                    {x.label}
+                    {x.parts?.length > 1 && <b title={`${x.parts.length} turer`}> ×{x.parts.length}</b>} <em>{fmtKm(x.km)}</em>
                   </span>
                 </div>
               ))}
@@ -573,7 +586,7 @@ export default async function Page() {
             {runs.slice(0, 10).map((r) => {
               const z = zoneOf(r.avgHr);
               return (
-                <li key={`${r.date}-${r.name}`} className="run">
+                <li key={r.id ?? `${r.date}-${r.name}`} className="run">
                   <span className="run-d">{shortDate(r.date)}</span>
                   <div className="run-n">
                     <p>{r.name}</p>

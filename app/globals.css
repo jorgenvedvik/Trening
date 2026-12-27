@@ -309,9 +309,10 @@ ol, ul { padding: 0; list-style: none; }
 }
 .km-of { font-family: var(--display); font-stretch: 75%; font-style: italic; font-weight: 700; font-size: 34px; color: var(--muted); }
 
-.segs { display: flex; gap: 6px; margin-top: 22px; }
+.segs { display: flex; gap: 7px; margin: 22px 0 16px; }
 .seg { min-width: 0; }
-.seg-track { height: 16px; background: var(--surface-2); border-radius: 3px; transform: skewX(var(--slant)); overflow: hidden; }
+.seg-parts { display: flex; gap: 3px; }
+.seg-track { flex: 1 1 0; min-width: 6px; height: 16px; background: var(--surface-2); border-radius: 3px; transform: skewX(var(--slant)); overflow: hidden; }
 .seg-fill {
   height: 100%;
   background: var(--volt);
@@ -323,6 +324,7 @@ ol, ul { padding: 0; list-style: none; }
 .seg-today { background: var(--signal); }
 @keyframes fill { from { transform: scaleX(0); } }
 .seg-lab { display: block; margin-top: 6px; font-family: var(--mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+.seg-lab b { font-weight: 700; color: var(--ink); }
 .seg-lab em { font-style: normal; color: var(--ink-2); }
 
 .km-stats { margin-top: auto; padding-top: 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid var(--line); }
