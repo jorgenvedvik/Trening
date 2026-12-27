@@ -37,7 +37,7 @@ const NAV = [
   { id: "uka", label: "Uka" },
   { id: "rotasjon", label: "Rotasjon" },
   { id: "sesong", label: "Sesong" },
-  { id: "okter", label: "Øktene" },
+  { id: "puls", label: "Puls" },
   { id: "turer", label: "Turer" },
 ];
 
@@ -532,86 +532,32 @@ export default async function Page() {
           </div>
         </section>
 
-        {/* ---------- Øktene + soner ---------- */}
-        <section id="okter" className="sec anchor">
+        {/* ---------- Pulssoner ---------- */}
+        <section id="puls" className="sec anchor">
           <div className="sec-head">
-            <h2>Øktene</h2>
+            <h2>Puls</h2>
             <p>Pulsen styrer. Farten er bare et resultat.</p>
           </div>
-          <div className="sessions">
-            {["easy", "quality", "long"].map((k) => {
-              const s = plan.runSessions[k];
-              return (
-                <article key={k} className={`card ses z${RUN_ZONE[k]}`}>
-                  <p className="ses-z">
-                    <span className="zdot" />
-                    Sone {RUN_ZONE[k]}
-                  </p>
-                  <h3>{s.title.replace(" (når det står på planen)", "")}</h3>
-                  <p className="ses-pace">
-                    {k === "quality"
-                      ? `Drag ~${fmtPace(plan.paces.threshold.sec)}/km · ${s.warmupMin} min opp, ${s.cooldownMin} min ned`
-                      : `~${fmtPace(plan.paces[k].sec)}/km`}
-                  </p>
-                  <ul className="pts">
-                    {s.points.map((p) => (
-                      <li key={p}>{p}</li>
-                    ))}
-                  </ul>
-                  {s.progression && (
-                    <ol className="prog">
-                      {s.progression.map((p, i) => {
-                        const e = estimateThreshold(i);
-                        return (
-                          <li key={p.label} className={i === s.currentStep ? "prog-now" : i < s.currentStep ? "prog-done" : ""}>
-                            <span className="prog-l">{p.label}</span>
-                            <span className="prog-t">≈ {fmtMin(e.total)}</span>
-                          </li>
-                        );
-                      })}
-                    </ol>
-                  )}
-                </article>
-              );
-            })}
-          </div>
-
-          <div className="rules">
-            <article className="card">
-              <p className="eyebrow">Pulssoner · maks {plan.athlete.maxHr}</p>
-              <div className="zbar" aria-hidden>
-                {plan.athlete.zones.map((z, i) => (
-                  <span key={z.zone} className={`zb z${i + 1}`} style={{ flexGrow: z.max - z.min }} />
-                ))}
-              </div>
-              <ul className="zones">
-                {plan.athlete.zones.map((z, i) => (
-                  <li key={z.zone} className={`z${i + 1}`}>
-                    <span className="zdot" />
-                    <b>{z.zone}</b>
-                    <span className="zr">
-                      {z.min}–{z.max}
-                    </span>
-                    <span className="zu">{z.use}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-            <article className="card">
-              <p className="eyebrow">{["Null", "Én", "To", "Tre", "Fire", "Fem"][plan.checkpoints.length] ?? plan.checkpoints.length} regler</p>
-              <ol className="checks">
-                {plan.checkpoints.map((c, i) => (
-                  <li key={c.title}>
-                    <span className="ck-n">{i + 1}</span>
-                    <div>
-                      <b>{c.title}</b>
-                      <p>{c.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </article>
-          </div>
+          <article className="card">
+            <p className="eyebrow">Pulssoner · maks {plan.athlete.maxHr}</p>
+            <div className="zbar" aria-hidden>
+              {plan.athlete.zones.map((z, i) => (
+                <span key={z.zone} className={`zb z${i + 1}`} style={{ flexGrow: z.max - z.min }} />
+              ))}
+            </div>
+            <ul className="zones">
+              {plan.athlete.zones.map((z, i) => (
+                <li key={z.zone} className={`z${i + 1}`}>
+                  <span className="zdot" />
+                  <b>{z.zone}</b>
+                  <span className="zr">
+                    {z.min}–{z.max}
+                  </span>
+                  <span className="zu">{z.use}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
         </section>
 
         {/* ---------- Turer ---------- */}
