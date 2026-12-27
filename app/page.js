@@ -420,7 +420,9 @@ export default async function Page() {
                             </div>
                             <div className="day-sec">
                               <p className="day-k">Løping</p>
-                              <DayRun d={d} dayRuns={dayRuns} today={today} />
+                              <div className="day-sec-run">
+                                <DayRun d={d} dayRuns={dayRuns} today={today} />
+                              </div>
                             </div>
                           </div>
                         </li>
