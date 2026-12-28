@@ -545,7 +545,6 @@ export default async function Page() {
         <section id="puls" className="sec anchor">
           <div className="sec-head">
             <h2>Puls</h2>
-            <p>Pulsen styrer. Farten er bare et resultat.</p>
           </div>
           <article className="card">
             <p className="eyebrow">Pulssoner · maks {plan.athlete.maxHr}</p>
