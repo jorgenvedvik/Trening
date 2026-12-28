@@ -404,7 +404,7 @@ export default async function Page() {
               weeks={weekViews.map((v) => ({
                 key: v.week.start,
                 label: v.label,
-                sub: `${shortDate(v.week.start)}–${shortDate(v.week.end)} · ${v.week.km} km · langtur ${v.week.long} km${v.week.deload ? " · deload" : ""}${v.week.draft ? " · foreløpig" : ""}`,
+                sub: `${shortDate(v.week.start)}–${shortDate(v.week.end)} · ${v.week.km} km · ${v.week.runs ? `${Object.keys(v.week.runs).length} rolige turer` : `langtur ${v.week.long} km`}${v.week.deload ? " · deload" : ""}${v.week.draft ? " · foreløpig" : ""}`,
                 content: (
                   <ol className="week">
                     {v.week.days.map((d, i) => {

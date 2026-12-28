@@ -126,12 +126,7 @@
       "long": 14,
       "note": "Juleuke – fleksibel"
     },
-    {
-      "start": "2026-12-28",
-      "draft": true,
-      "km": 38,
-      "long": 17
-    }
+    { "start": "2026-12-28", "draft": true, "km": 13, "long": 5, "deload": true, "runs": { "3": 4, "5": 4, "7": 5 }, "note": "Rolig uke: tre korte turer" }
   ],
   "phases": [
     {
